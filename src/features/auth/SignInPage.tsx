@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/Button';
 import { TextField } from '@/components/ui/Field';
-import { Tabs } from '@/components/ui/Tabs';
+// import { Tabs } from '@/components/ui/Tabs'; // hidden Request access tabs
 import { errorMessage } from '@/lib/api-client';
 import { config } from '@/lib/config';
 import { applyServerErrors, LIMITS } from '@/lib/forms';
@@ -12,7 +12,7 @@ import { authSchema, forgotPasswordSchema, type AuthValues, type ForgotPasswordV
 import { useAuth } from './AuthProvider';
 import { DemoAccountPicker } from './DemoAccountPicker';
 
-type Mode = AuthValues['mode'];
+// type Mode = AuthValues['mode']; // used only by the hidden Request access tabs
 
 /** Sign in / Request access, plus the "Forgot password?" view. */
 export function SignInPage() {
@@ -45,8 +45,7 @@ function SignInForm({ onForgot }: { onForgot: (email: string) => void }) {
     handleSubmit,
     watch,
     getValues,
-    setValue,
-    clearErrors,
+    // setValue, clearErrors: used only by the hidden Request access tabs.
     setError,
     formState: { errors, isSubmitting },
   } = useForm<AuthValues>({
@@ -67,11 +66,12 @@ function SignInForm({ onForgot }: { onForgot: (email: string) => void }) {
     }
   });
 
-  const switchMode = (m: Mode) => {
-    setValue('mode', m);
-    setMessage(null);
-    clearErrors();
-  };
+  // Used only by the hidden Request access tabs (see below).
+  // const switchMode = (m: Mode) => {
+  //   setValue('mode', m);
+  //   setMessage(null);
+  //   clearErrors();
+  // };
 
   return (
     <AuthCard
@@ -116,6 +116,8 @@ function SignInForm({ onForgot }: { onForgot: (email: string) => void }) {
             <div className="mt-7" />
           )}
 
+          {/* Request access hidden: all users are internal and provisioned by the Learning Team.
+              To bring it back, restore these tabs, switchMode and the Tabs import.
           <Tabs
             className="mb-[22px]"
             value={mode}
@@ -125,6 +127,7 @@ function SignInForm({ onForgot }: { onForgot: (email: string) => void }) {
               { id: 'up', label: 'Request access' },
             ]}
           />
+          */}
 
           <form onSubmit={(e) => void submit(e)} noValidate className="space-y-4">
             {mode === 'up' ? (

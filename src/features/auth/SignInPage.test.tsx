@@ -40,7 +40,15 @@ describe('SignInPage form', () => {
     expect(signIn).toHaveBeenCalledWith('apatel@projectaccountants.co.uk', 'secret-pass');
   });
 
-  it('applies the request-access rules and keeps the typed email when switching tabs', async () => {
+  it('does not offer Request access (all users are provisioned by the Learning Team)', () => {
+    render(<SignInPage />);
+    expect(screen.queryByRole('tab', { name: 'Request access' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Request access' })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Full name')).not.toBeInTheDocument();
+  });
+
+  // Skipped while the Request access tab is hidden in SignInPage; re-enable together with it.
+  it.skip('applies the request-access rules and keeps the typed email when switching tabs', async () => {
     render(<SignInPage />);
     await userEvent.type(screen.getByLabelText('Work email'), 'glin@projectaccountants.co.uk');
     await userEvent.click(screen.getByRole('tab', { name: 'Request access' }));
@@ -57,7 +65,8 @@ describe('SignInPage form', () => {
     expect(register).toHaveBeenCalledWith('Grace Lin', 'glin@projectaccountants.co.uk', 'short-and-longer');
   });
 
-  it('puts server field errors next to the field', async () => {
+  // Skipped while the Request access tab is hidden in SignInPage; re-enable together with it.
+  it.skip('puts server field errors next to the field', async () => {
     register.mockRejectedValue(new ApiError('An account with this email already exists.', 409, 'EMAIL_TAKEN', [{ path: 'email', message: 'Already registered' }]));
     render(<SignInPage />);
     await userEvent.click(screen.getByRole('tab', { name: 'Request access' }));
@@ -71,12 +80,9 @@ describe('SignInPage form', () => {
 });
 
 describe('Forgot password', () => {
-  it('is offered on Sign in only, and carries over the typed email', async () => {
+  it('is offered on Sign in, and carries over the typed email', async () => {
     render(<SignInPage />);
     await userEvent.type(screen.getByLabelText('Work email'), ' glin@projectaccountants.co.uk ');
-    await userEvent.click(screen.getByRole('tab', { name: 'Request access' }));
-    expect(screen.queryByRole('button', { name: 'Forgot password?' })).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole('tab', { name: 'Sign in' }));
     await userEvent.click(screen.getByRole('button', { name: 'Forgot password?' }));
     expect(screen.getByRole('heading', { name: 'Reset password' })).toBeInTheDocument();
     expect(screen.getByLabelText('Work email')).toHaveValue('glin@projectaccountants.co.uk');
