@@ -113,7 +113,8 @@ export default function UsersPage() {
             </span>
             <span className="block text-[11px] text-faint">
               {p.email}
-              {!p.hasAccount ? ' · not signed in yet' : ''}
+              {/* Accounts are now created when people are added, so "signed in" means they've actually used Lumen. */}
+              {!p.lastSeenAt ? ' · not signed in yet' : ''}
             </span>
           </span>
         </span>
@@ -320,7 +321,7 @@ export default function UsersPage() {
         preview={(f) => preview.mutateAsync(f)}
         commit={async (rows) => {
           const r = await commit.mutateAsync(rows);
-          return `${r.added} people added, ${r.updated} updated.`;
+          return `${r.added} people added, ${r.updated} updated.${r.added > 0 ? ' New people will get an email to set their password.' : ''}`;
         }}
         renderRow={(s) => ({
           primary: s.fullName,

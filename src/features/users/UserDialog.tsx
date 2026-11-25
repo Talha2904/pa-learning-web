@@ -45,8 +45,14 @@ function Body({ person, people, lookups, onClose }: Props) {
 
   const submit = handleSubmit(async (v) => {
     try {
-      await save.mutateAsync({ id: person?.id, input: toPersonInput(v, !!person) });
-      toast(person ? 'User updated.' : 'Person added. They can sign in by requesting access with this email.');
+      const saved = await save.mutateAsync({ id: person?.id, input: toPersonInput(v, !!person) });
+      toast(
+        person
+          ? 'User updated.'
+          : saved.hasAccount
+            ? 'Person added. We have emailed them a link to set their password.'
+            : 'Person added. They can get a link to set their password from "Forgot password?" on the sign-in page.',
+      );
       onClose();
     } catch (err) {
       const mapped = applyServerErrors(err, setError, FIELDS, { reportingAccess: 'access' });
