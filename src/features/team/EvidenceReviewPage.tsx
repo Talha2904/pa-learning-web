@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import { Page } from '@/components/layout/Page';
 import { EvidenceCheckPanel } from '@/components/shared/EvidenceCheckPanel';
 import { EvidenceViewer } from '@/components/shared/EvidenceViewer';
@@ -17,6 +18,8 @@ import { formatDate, formatHours } from '@/lib/format';
 import type { EvidenceRecord } from '@/types/api';
 import { useAuth, usePermissions } from '../auth/AuthProvider';
 import { useCycle } from '../cycles/CycleProvider';
+import { aiChecksNote, aiChecksState } from '../settings/SettingsPage';
+import { useAiSettings } from '../settings/api';
 import { downloadTeamReport, useDecideEvidence, useEvidenceRegister, useRecheckEvidence } from './api';
 
 type Filter = 'review' | 'checking' | 'verified' | 'rejected' | 'all';
@@ -34,7 +37,8 @@ const REJECT_MAX = 1000;
 export default function EvidenceReviewPage() {
   const { data, isPending, error, refetch } = useEvidenceRegister({});
   const { cycleId } = useCycle();
-  const { decideEvidence } = usePermissions();
+  const { decideEvidence, manageSettings } = usePermissions();
+  const ai = useAiSettings();
   const myId = useAuth().me?.profile.id;
   // Nobody reviews their own evidence (the API enforces this too).
   const canDecideOn = (r: EvidenceRecord) => decideEvidence && r.person.id !== myId;
@@ -189,6 +193,19 @@ export default function EvidenceReviewPage() {
                 </>
               }
             />
+            {ai.data ? (
+              <p className="mt-2 text-[12px] text-muted">
+                <span className="font-semibold text-ink">Automatic AI checks: {aiChecksState(ai.data)}</span> · {aiChecksNote(ai.data)}
+                {manageSettings ? (
+                  <>
+                    {' '}
+                    <Link to="/settings" className="font-semibold text-pa-blue underline-offset-2 hover:underline">
+                      Change in Settings
+                    </Link>
+                  </>
+                ) : null}
+              </p>
+            ) : null}
             <Tabs
               size="sm"
               className="mt-3 overflow-x-auto overflow-y-hidden whitespace-nowrap [scrollbar-width:none]"

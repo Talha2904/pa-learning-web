@@ -2,6 +2,7 @@ import { ChevronsLeft, ChevronsRight, KeyRound, LogOut } from 'lucide-react';
 import { useState } from 'react';
 import { NavLink } from 'react-router';
 import { navFor, type NavItem } from '@/app/navigation';
+import { LumenLogo } from '@/components/brand/LumenLogo';
 import { Avatar } from '@/components/ui/bits';
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
 import { useAuth, useMe } from '@/features/auth/AuthProvider';
@@ -47,9 +48,9 @@ export function Sidebar({ collapsed = false, onToggleCollapse, onNavigate }: Sid
     <div className="pa-sidebar flex h-full flex-col text-white">
       <div className={cn('pa-sidebar-brand flex items-center gap-3 border-b border-white/10', collapsed ? 'justify-center px-1.5 py-3' : 'px-5 py-[22px]')}>
         {collapsed ? (
-          <img src="/brand/lumen-mark-white.svg" alt="Lumen" className="block h-auto w-[28px] shrink-0" />
+          <LumenLogo variant="mark" tone="dark" className="block h-auto w-[28px] shrink-0" />
         ) : (
-          <img src="/brand/lumen-horizontal-white.svg" alt="Lumen by Project Accountants" className="block h-auto w-[168px] shrink-0" />
+          <LumenLogo tone="dark" className="block h-auto w-[168px] shrink-0" />
         )}
       </div>
 

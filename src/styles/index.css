@@ -238,6 +238,18 @@
   }
 }
 
+/* Lumen logo: the gold square visits each open square, then returns home (16c Wander). */
+@keyframes lumen-wander {
+  0% { transform: translate(0, 0); }
+  10.23%, 25% { transform: translate(-25px, 0); }
+  35.23%, 50% { transform: translate(-25px, 25px); }
+  60.23%, 75% { transform: translate(0, 25px); }
+  85.23%, 100% { transform: translate(0, 0); }
+}
+.lumen-gold {
+  animation: lumen-wander 4.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -245,6 +257,13 @@
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;
     transition-duration: 1ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Still, not a 1 ms flicker loop. */
+  .lumen-gold {
+    animation: none !important;
   }
 }
 

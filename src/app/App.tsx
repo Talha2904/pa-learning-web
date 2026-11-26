@@ -76,6 +76,7 @@ const routes: RouteObject[] = [
       page('reminders', () => import('@/features/reminders/RemindersPage'), 'manageReminders'),
       page('reports', () => import('@/features/team/ReportsPage'), 'viewTeam'),
       page('years', () => import('@/features/cycles/YearsPage'), 'manageCycles'),
+      page('settings', () => import('@/features/settings/SettingsPage'), 'manageSettings'),
       page('my', () => import('@/features/my-learning/MyDashboardPage')),
       page('my/plan', () => import('@/features/my-learning/MyPlanPage')),
       page('my/evidence', () => import('@/features/my-learning/MyEvidencePage')),

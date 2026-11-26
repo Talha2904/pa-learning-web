@@ -10,6 +10,7 @@ const perms = (over: Partial<Permissions>): Permissions => ({
   manageReminders: false,
   reviewEvidence: false,
   decideEvidence: false,
+  manageSettings: false,
   viewTeam: false,
   ...over,
 });

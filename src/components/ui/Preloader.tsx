@@ -1,4 +1,6 @@
-/** Branded full-screen preloader: glass card, pulsing logo, shimmer bar. */
+import { LumenLogo } from '@/components/brand/LumenLogo';
+
+/** Branded full-screen preloader: glass card, animated logo, shimmer bar. */
 export function Preloader({ label = 'Loading' }: { label?: string }) {
   return (
     <div
@@ -8,11 +10,7 @@ export function Preloader({ label = 'Loading' }: { label?: string }) {
       role="status"
     >
       <div className="pa-glass flex flex-col items-center rounded-[24px] px-12 py-10 shadow-card">
-        <img
-          src="/brand/lumen-mark-colour.svg"
-          alt=""
-          className="w-14 animate-[pulse_1.6s_ease-in-out_infinite]"
-        />
+        <LumenLogo variant="mark" title="" className="w-14" />
         <div className="mt-5 text-[11px] font-semibold uppercase tracking-[2px] text-faint">
           Lumen
         </div>

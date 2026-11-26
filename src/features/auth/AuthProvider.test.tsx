@@ -115,7 +115,8 @@ describe('AuthProvider password recovery', () => {
     h.signedIn = false;
     renderProvider();
     await waitFor(() => expect(status()).toBe('signed-out'));
-    expect(screen.getByTestId('link-error').textContent).toMatch(/expired/);
+    // The message is set just after the status - wait for it rather than racing it.
+    await waitFor(() => expect(screen.getByTestId('link-error').textContent).toMatch(/expired/));
   });
 
   it('keeps an error link message for the sign-in page and tidies the URL', async () => {

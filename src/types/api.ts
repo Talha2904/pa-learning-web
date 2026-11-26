@@ -49,6 +49,21 @@ export interface Permissions {
   /** Approve / reject evidence and re-run checks (Learning Team and HR). */
   decideEvidence: boolean;
   viewTeam: boolean;
+  /** Settings page (AI checks on/off) - Learning Team only. */
+  manageSettings: boolean;
+}
+
+/** Automatic AI evidence checks: on/off (Settings) and whether the server is set up for them. */
+export interface AiSettings {
+  checksEnabled: boolean;
+  /** False when the server has no AI key: the switch can't be turned on from the app. */
+  available: boolean;
+  /** 'settings' = set in the app; 'server' = the server default applies. */
+  source: 'settings' | 'server';
+  provider: string;
+  model: string;
+  updatedAt: string | null;
+  updatedBy: string | null;
 }
 
 export interface Cycle {

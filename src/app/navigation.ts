@@ -8,6 +8,7 @@ import {
   FolderOpen,
   House,
   Layers,
+  Settings,
   LayoutDashboard,
   ListChecks,
   Upload,
@@ -43,6 +44,7 @@ export const TEAM_NAV: NavItem[] = [
   { to: '/reminders', label: 'Reminders', sub: 'Chase outstanding', icon: Bell, requires: 'manageReminders' },
   { to: '/reports', label: 'Reports', sub: 'Team export', icon: BarChart3, requires: 'viewTeam' },
   { to: '/years', label: 'Learning Years', sub: 'Programme cycles', icon: CalendarDays, requires: 'manageCycles' },
+  { to: '/settings', label: 'Settings', sub: 'App options', icon: Settings, requires: 'manageSettings' },
 ];
 
 export const MY_NAV: NavItem[] = [

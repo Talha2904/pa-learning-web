@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { LumenLogo } from '@/components/brand/LumenLogo';
 
 interface AuthLayoutProps {
   title: string;
@@ -24,7 +25,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
     <div className="pa-login-shell grid min-h-screen animate-fade-in bg-white lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)]">
       <section className="pa-login-hero flex flex-col justify-between gap-10 overflow-hidden bg-ink px-6 py-10 sm:px-12 lg:min-h-screen lg:py-14">
         <div className="animate-soft-in">
-          <img src="/brand/lumen-horizontal-white.svg" alt="Lumen by Project Accountants" className="block h-auto w-[210px]" />
+          <LumenLogo tone="dark" className="block h-auto w-[210px]" />
         </div>
         <div>
           <div className="mb-[22px] animate-soft-in text-[13px] font-medium tracking-[1.3px] text-white/35 [animation-delay:.3s]">LEARNING &amp; CPD</div>

@@ -1,3 +1,4 @@
+import { LumenLogo } from '@/components/brand/LumenLogo';
 import { Drawer } from '@mui/material';
 import { Suspense, useState } from 'react';
 import { Outlet } from 'react-router';
@@ -54,7 +55,7 @@ export function AppShell() {
 
       <div className="pa-workspace flex min-w-0 flex-1 flex-col min-h-0">
         <div className="pa-mobile-topbar flex items-center justify-between gap-3 px-4 py-3 text-white lg:hidden">
-          <img src="/brand/lumen-horizontal-white.svg" alt="Lumen by Project Accountants" className="block h-auto w-[132px]" />
+          <LumenLogo tone="dark" className="block h-auto w-[132px]" />
           <button
             type="button"
             onClick={() => setOpen(true)}
