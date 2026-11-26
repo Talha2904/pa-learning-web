@@ -6,6 +6,9 @@ import './styles/ui-ux-reference.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
+import { installStaleBuildReload } from './lib/stale-build';
+
+installStaleBuildReload();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

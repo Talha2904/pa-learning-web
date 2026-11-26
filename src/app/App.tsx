@@ -11,6 +11,7 @@ import { AuthProvider, useAuth, usePermissions } from '@/features/auth/AuthProvi
 import { ResetPasswordPage } from '@/features/auth/ResetPasswordPage';
 import { SignInPage } from '@/features/auth/SignInPage';
 import { CycleProvider } from '@/features/cycles/CycleProvider';
+import { loadPage } from '@/lib/stale-build';
 import { ErrorBoundary } from './ErrorBoundary';
 import { can, landingPath, type Capability } from './navigation';
 import { theme } from './theme';
@@ -31,20 +32,38 @@ function Landing() {
   return <Navigate to={landingPath(usePermissions())} replace />;
 }
 
-/** Lazy route helper: each page is its own chunk. */
+/** Lazy route helper: each page is its own chunk (reloads once if a new build replaced it). */
 function page(path: string, load: () => Promise<{ default: () => ReactNode }>, requires?: Capability): RouteObject {
   return {
     path,
     lazy: async () => {
-      const { default: Page } = await load();
+      const { default: Page } = await loadPage(load);
       return { Component: () => <Guard requires={requires}><Page /></Guard> };
     },
   };
 }
 
+/** Shown instead of React Router's developer screen when a page can't load. */
+function RouteError() {
+  return (
+    <div className="flex min-h-[60vh] items-center justify-center p-6">
+      <div className="max-w-md bg-white p-8 shadow-card" style={{ borderTop: '3px solid #ec4f3c' }}>
+        <h1 className="text-[20px] font-semibold text-ink">This page couldn't load</h1>
+        <p className="mt-2 text-[13px] leading-[22px] text-muted">
+          Lumen may have just been updated. Reloading usually fixes it.
+        </p>
+        <Button variant="dark" size="lg" className="mt-5" onClick={() => window.location.reload()}>
+          Reload
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 const routes: RouteObject[] = [
   {
     element: <AppShell />,
+    errorElement: <RouteError />,
     children: [
       { index: true, element: <Landing /> },
       page('dashboard', () => import('@/features/dashboard/DashboardPage'), 'viewTeam'),
